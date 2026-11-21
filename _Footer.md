@@ -1,0 +1,1 @@
+<sub>ESP32 Piano — [code](https://github.com/Pablo-Caballero-Maria/piano) · [MIT licence](https://github.com/Pablo-Caballero-Maria/piano/blob/main/LICENSE) · `main` is what every teacher's PC installs · [report a problem](https://github.com/Pablo-Caballero-Maria/piano/issues/new/choose)</sub>

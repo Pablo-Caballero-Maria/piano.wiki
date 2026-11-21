@@ -1,0 +1,63 @@
+## Set-up
+
+```sh
+git clone https://github.com/Pablo-Caballero-Maria/piano.git && cd piano
+uv sync                               # Python 3.12+, dev tools included
+uv run python -m fog demo             # the PC app with a simulated board, http://localhost:8080
+cd web && npm ci && npm run dev       # the website with hot reload on :3000
+```
+
+## The test suites
+
+| Suite | Tests | Where | What it covers |
+| --- | ---: | --- | --- |
+| pytest | 102 | `tests/` | shared core, the PC app end to end, updates against throwaway git repositories, MQTT integration through a real broker (amqtt), the Atlas repository against MongoDB |
+| …on the board | 18 of the 102 | `tests/board/` | MicroPython-compatible: pytest runs them on the PC, the board runs them before installing an update |
+| Vitest | 90 | `web/tests/` | website logic, services, the Studio engine and components |
+| Playwright | 4 | `web/e2e/` | piano lesson, buzzer queue, Studio save and reload, Studio lesson, in Chrome against `fog demo` |
+
+```sh
+uv run pytest --cov                                   # Python, with coverage
+PIANO_TEST_MONGODB_URI=mongodb://localhost:27017 uv run pytest tests/core/test_mongo.py
+cd web
+npm run check                                         # TypeScript, ESLint, Prettier, Vitest
+npm run test:coverage                                 # Vitest with coverage
+npm run build && npm run test:e2e                     # static site, then Playwright
+```
+
+## Continuous integration
+
+```mermaid
+flowchart LR
+    P(["push / PR"]) --> PY["Python<br/>Ruff · pytest + coverage<br/>MongoDB 8 service"]
+    P --> W["Website<br/>tsc · ESLint · Prettier<br/>Vitest + coverage · build"]
+    W -- "web/out artifact" --> E["Playwright<br/>fog demo + Chrome"]
+    P --> C["CodeQL<br/>Python · TS · Actions"]
+    PY & W & E --> B["Coverage badges<br/>badges branch"]
+```
+
+- [`ci.yml`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/.github/workflows/ci.yml): every run publishes a coverage summary on its page and the reports as
+  artifacts; on `main` it updates the README's two coverage badges on the `badges` branch (which Vercel doesn't deploy).
+- [`codeql.yml`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/.github/workflows/codeql.yml): security analysis of Python, TypeScript and the workflows.
+- [Dependabot](https://github.com/Pablo-Caballero-Maria/piano/blob/main/.github/dependabot.yml): weekly updates for uv, npm (`web/`) and the Actions.
+- Secret scanning with push protection.
+
+> [!IMPORTANT]
+> CI is a second line of defence. The teacher's PCs run the newest commit's tests themselves (pytest, `npm ci`, Vitest
+> and the build, about 50 s with a warm npm cache) before switching to it, and the board runs its own suite before
+> installing an update.
+
+## Releases
+
+[Semantic Versioning](https://semver.org/) and a [changelog](https://github.com/Pablo-Caballero-Maria/piano/blob/main/CHANGELOG.md):
+
+1. move *Unreleased* into a new version section with its date and update the links at the bottom;
+2. bump the version in `pyproject.toml`, `web/package.json` and `CITATION.cff` (then `uv lock`);
+3. `git tag -a vX.Y.Z -m "vX.Y.Z" && git push --tags` and publish the GitHub release with the changelog notes.
+
+## Gotchas
+
+- FastAPI modules with dependencies defined inside functions must not use `from __future__ import annotations`
+  (FastAPI then can't resolve them: 422 errors).
+- `tests/board/` must stay MicroPython-compatible: no f-string or typing modernisations (Ruff's `UP`, `SIM`,
+  `B` and `RUF` rules are off there).
