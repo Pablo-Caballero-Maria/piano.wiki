@@ -18,6 +18,7 @@ cd web && npm ci && npm run dev       # the website with hot reload on :3000
 
 ```sh
 uv run pytest --cov                                   # Python, with coverage
+uv run ty check                                       # Python types (ty; without esp32/ and tests/board/, not in CI yet)
 PIANO_TEST_MONGODB_URI=mongodb://localhost:27017 uv run pytest tests/core/test_mongo.py
 cd web
 npm run check                                         # TypeScript, ESLint, Prettier, Vitest

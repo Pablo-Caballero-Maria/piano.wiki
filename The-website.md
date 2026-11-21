@@ -1,5 +1,6 @@
-A **Next.js + TypeScript** project in [`web/`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web) built as a **static export** (`web/out`), so the same files are
-served by Vercel online and by the teacher's PC in the classroom, with no internet needed.
+A **Next.js + TypeScript** project in [`web/`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web), styled with **Tailwind CSS v4** and
+**lucide-react** icons, built as a **static export** (`web/out`), so the same files are served by Vercel online and by
+the teacher's PC in the classroom, with no internet needed.
 
 ![The Studio](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/img/studio.webp)
 
@@ -25,12 +26,12 @@ flowchart LR
 
 | Folder | Contents |
 | --- | --- |
-| `src/app` | the root layout and the one page |
+| `src/app` | the root layout, the one page and `globals.css`, which only configures Tailwind (theme colours, fonts and animation; screen sizes): there is no CSS of the site's own, every style is a utility class on its element |
 | `src/components` | React: the app shell, piano, keyboard, Studio toolbar and view, class panel, dialogs |
 | `src/lib` | plain logic, no DOM: notes and the resultant frequency, melody text format, playback timeline, undo, keyboard layout, stores |
 | `src/services` | the REST client and session, the class link (`link/`: WebSocket or Ably), the sound output |
 | `src/state` | the class as the page sees it, toasts, dialog requests |
-| `src/studio` | the piano-roll engine, drawn outside React (hundreds of notes and a playhead every frame) |
+| `src/studio` | the piano-roll engine, drawn outside React (hundreds of notes and a playhead every frame); its elements carry Tailwind classes too, grid lines included (`roll-view.ts`) |
 
 Logic lives in plain TypeScript classes that keep their state in small stores; components read them with
 `useStore()` / `useSelect()`. Details in [`web/README.md`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web/README.md).
