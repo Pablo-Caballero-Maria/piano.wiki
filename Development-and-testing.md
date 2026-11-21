@@ -14,7 +14,7 @@ cd web && npm ci && npm run dev       # the website with hot reload on :3000
 | pytest | 102 | `tests/` | shared core, the PC app end to end, updates against throwaway git repositories, MQTT integration through a real broker (amqtt), the Atlas repository against MongoDB |
 | …on the board | 18 of the 102 | `tests/board/` | MicroPython-compatible: pytest runs them on the PC, the board runs them before installing an update |
 | Vitest | 90 | `web/tests/` | website logic, services, the Studio engine and components |
-| Playwright | 4 | `web/e2e/` | piano lesson, buzzer queue, Studio save and reload, Studio lesson, in Chrome against `fog demo` |
+| Playwright | 5 | `web/e2e/` | piano lesson, buzzer queue, Studio save and reload, Studio lesson, and that the classroom page only talks to the teacher's PC (no Vercel telemetry), in Chrome against `fog demo` |
 
 ```sh
 uv run pytest --cov                                   # Python, with coverage

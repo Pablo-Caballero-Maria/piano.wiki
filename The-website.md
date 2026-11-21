@@ -35,6 +35,12 @@ flowchart LR
 Logic lives in plain TypeScript classes that keep their state in small stores; components read them with
 `useStore()` / `useSelect()`. Details in [`web/README.md`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web/README.md).
 
+## Telemetry
+
+The copy Vercel builds includes Vercel Web Analytics (page views, cookieless) and Speed Insights (Core Web Vitals of
+real visits). The teacher's PC builds the site without them (they depend on `VERCEL=1` at build time), so in the
+classroom the page talks to nobody but the PC; the end-to-end test `privacy.spec.ts` checks it.
+
 ## Performance
 
 Measured in Chrome as a mid-range phone (CPU 4× slower, slow 4G) when the site moved to Next.js: the first visit
