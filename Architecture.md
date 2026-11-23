@@ -8,9 +8,9 @@ that site and follow the lesson through Ably.
 
 | Part | Runs | Responsibilities | Keeps data? |
 | --- | --- | --- | :---: |
-| Teacher's PC (fog node) | nginx, the FastAPI app (`fog/`), Mosquitto | serves the website, runs the live class and the buzzer queue, drives the board, syncs, updates, relays to Ably | ❌ |
-| ESP32 board | MicroPython firmware (`esp32/`) | plays the buzzer, stores the class's accounts and melodies as encrypted blobs it can't read | ✅ (encrypted) |
-| Vercel | the static website + `api/index.py` | the same site and REST API for everyone online, Ably tokens, live lessons list | ❌ |
+| Teacher's PC (fog node) | nginx, the FastAPI app (`fog/`), Better Auth (Node.js, started by the app), Mosquitto | serves the website, signs people in, runs the live class and the buzzer queue, drives the board, syncs, updates, relays to Ably | ❌ |
+| ESP32 board | MicroPython firmware (`esp32/`) | plays the buzzer, stores the class's accounts, sessions and melodies as encrypted blobs it can't read | ✅ (encrypted) |
+| Vercel | the static website + `api/index.py` + `api/auth.ts` (Better Auth) | the same site, accounts and REST API for everyone online, Ably tokens, live lessons list | ❌ |
 | MongoDB Atlas | — | every record of every classroom, encrypted | ✅ (encrypted) |
 | Ably | — | lessons for students at home | ❌ |
 | GitHub | — | the code the PCs update from | — |

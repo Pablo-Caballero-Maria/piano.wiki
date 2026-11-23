@@ -17,7 +17,7 @@ reference for installing and running it; these pages explain **how it works and 
 | 🏗️ | [Architecture](Architecture) | the three zones, the fog node, the life of a note and of a lesson |
 | 🏫 | [Setting up a classroom](Setting-up-a-classroom) | `install.sh`, DuckDNS and the certificate, another teacher, running without internet |
 | 🎛️ | [The board](The-board) | wiring, firmware, MQTT, the encrypted store, over-the-air updates and rollback |
-| 🔐 | [Security and sync](Security-and-sync) | keys, encryption, sessions, MQTT ACLs, board ⇄ Atlas sync |
+| 🔐 | [Security and sync](Security-and-sync) | keys, encryption, Better Auth's accounts and sessions, MQTT ACLs, board ⇄ Atlas sync |
 | 🌐 | [The website](The-website) | piano, Studio, class panel, offline and online links |
 | 🧪 | [Development and testing](Development-and-testing) | local set-up, the test suites, coverage, CI and releases |
 | ❓ | [FAQ](FAQ) | common questions |
@@ -26,7 +26,7 @@ reference for installing and running it; these pages explain **how it works and 
 
 | | |
 | --- | --- |
-| Automated tests | **197**: 102 pytest (18 of them also run on the board), 90 Vitest, 5 Playwright |
+| Automated tests | **260**: 121 pytest (18 of them also run on the board), 132 Vitest, 7 Playwright |
 | Internet needed for a lesson in the classroom | **none** |
 | Encryption at rest | **AES-256-GCM**, keys derived with HKDF-SHA256 |
 | Board | ESP32-WROOM, **MicroPython 1.29**, passive buzzer on GPIO 33 |
