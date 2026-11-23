@@ -54,3 +54,26 @@ Yes (MIT). To start a separate system, leave `PIANO_DATA_KEY` empty when install
 own Atlas cluster, Ably app and Vercel project.
 
 </details>
+
+<details>
+<summary><b>After the update to 1.2.0 everyone had to log in again. Why?</b></summary>
+
+Accounts moved to Better Auth. Usernames, passwords and melodies are the same, but the old sessions couldn't become
+Better Auth's: each phone logs in once more. Nothing else changes for the teacher's PC (no new setting).
+
+</details>
+
+<details>
+<summary><b>Does the page work without a connection?</b></summary>
+
+Once a phone has opened it, yes: it opens and plays the piano and the Studio on the phone's own sound. The class, the
+buzzer, accounts and melodies need the teacher's PC (or, at home, the internet).
+
+</details>
+
+<details>
+<summary><b>Where's the dark theme?</b></summary>
+
+The button with the moon in the header. The light theme is the default; the choice is remembered on each device.
+
+</details>
