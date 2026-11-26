@@ -14,6 +14,6 @@
 - [FAQ](FAQ)
 
 **Links**
-- [Website ↗](https://piano-web-virid.vercel.app)
+- [Website ↗](https://esp32-piano.vercel.app)
 - [Report (PDF, Spanish) ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/memoria/memoria.pdf)
 - [Changelog ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/CHANGELOG.md)

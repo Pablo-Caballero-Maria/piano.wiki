@@ -11,10 +11,10 @@ cd web && npm ci && npm run dev       # the website with hot reload on :3000
 
 | Suite | Tests | Where | What it covers |
 | --- | ---: | --- | --- |
-| pytest | 121 | `tests/` | shared core, accounts and sessions behind Better Auth and the accounts API (`tests/better_auth.py` emulates Better Auth's side), the PC app end to end, running and forwarding to Better Auth, updates against throwaway git repositories, MQTT integration through a real broker (amqtt), the typed Atlas repository against MongoDB |
-| …on the board | 18 of the 121 | `tests/board/` | MicroPython-compatible: pytest runs them on the PC, the board runs them before installing an update |
-| Vitest | 132 | `web/tests/` | website logic, services, the Studio engine, components, the theme, the service worker's routing; Better Auth's server in Node (`web/tests/server`): its flows, the adapter, the store, and keys checked against the Python side's values |
-| Playwright | 7 | `web/e2e/` | piano lesson, buzzer queue, Studio save and reload, Studio lesson, that the classroom page only talks to the teacher's PC (no Vercel telemetry), opening offline and the theme, in Chrome against `fog demo` with the real Better Auth (its per-address rate limit off: every phone is 127.0.0.1) |
+| pytest | 124 | `tests/` | shared core, accounts and sessions behind Better Auth and the accounts API (`tests/better_auth.py` emulates Better Auth's side), the PC app end to end, running and forwarding to Better Auth, updates against throwaway git repositories, MQTT integration through a real broker (amqtt), the typed Atlas repository against MongoDB, the security headers the PC adds to every response |
+| …on the board | 18 of the 124 | `tests/board/` | MicroPython-compatible: pytest runs them on the PC, the board runs them before installing an update |
+| Vitest | 148 | `web/tests/` | website logic, services (with the zod checks of the server's answers), the Studio engine, components, the theme, the service worker's routing, the security headers (and that `vercel.json` has them); Better Auth's server in Node (`web/tests/server`): its flows, the adapter, the store, its environment, and keys checked against the Python side's values |
+| Playwright | 9 | `web/e2e/` | piano lesson, buzzer queue, Studio save and reload, Studio lesson, that the classroom page only talks to the teacher's PC (no Vercel telemetry), opening offline and the theme, the PC's security headers and that the CSP blocks a foreign script, in Chrome against `fog demo` with the real Better Auth (its per-address rate limit off: every phone is 127.0.0.1). Every test fails on a Content Security Policy violation |
 
 ```sh
 uv run pytest --cov                                   # Python, with coverage

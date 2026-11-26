@@ -9,7 +9,7 @@ is only needed for updates, syncing with Atlas and students following from home.
 <details>
 <summary><b>Can students join from home?</b></summary>
 
-Yes, on the [website](https://piano-web-virid.vercel.app): the Class panel lists live lessons, including classroom
+Yes, on the [website](https://esp32-piano.vercel.app): the Class panel lists live lessons, including classroom
 lessons relayed by their PC through Ably. There is no buzzer online.
 
 </details>

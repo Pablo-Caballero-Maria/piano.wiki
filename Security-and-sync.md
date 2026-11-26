@@ -58,6 +58,21 @@ flowchart LR
     A <-- "same API" --> V["Vercel"]
 ```
 
+## Security headers and the Vercel Firewall
+
+Every response carries a **Content Security Policy** and the usual security headers (HSTS online, `nosniff`,
+no framing, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`), from one definition in
+[`web/src/lib/site-security.ts`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web/src/lib/site-security.ts):
+
+| Where | How it gets them | What the CSP allows besides the site itself |
+| --- | --- | --- |
+| Online (Vercel) | `vercel.json`, written by `npm run headers:vercel` and checked by a test; previews also let Vercel's toolbar in | Ably's SDK (`cdn.ably.com`) and its hosts (`*.ably.net`, `*.ably-realtime.com`) |
+| Classroom (the PC) | the build writes `web/out/_server/headers.json`; `fog/security.py` adds them to every response and re-reads them after an update | the class's WebSocket to the PC (`ws:`), and plain HTTP |
+
+zod runs without `eval` (the policy forbids it). Online, the **Vercel Firewall** adds its DDoS mitigation, a rule
+that logs scanners' probes and the Bot Protection and AI Bots rulesets (log mode); sign-in attempts are limited
+per phone by Better Auth.
+
 ## Reporting a vulnerability
 
 Privately, through [Security → Report a vulnerability](https://github.com/Pablo-Caballero-Maria/piano/security/advisories/new).

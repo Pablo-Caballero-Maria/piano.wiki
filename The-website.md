@@ -28,15 +28,18 @@ flowchart LR
 | --- | --- |
 | `src/app` | the root layout, the one page, the service worker's route and `globals.css`, which only configures Tailwind (both themes' colours, fonts and animation; screen sizes and the dark variant): there is no CSS of the site's own, every style is a utility class on its element |
 | `src/components` | React: the app shell, piano, keyboard, Studio toolbar and view, class panel, dialogs |
-| `src/lib` | plain logic, no DOM: notes and the resultant frequency, melody text format, playback timeline, undo, keyboard layout, stores |
+| `src/lib` | plain logic, no DOM: notes and the resultant frequency, melody text format, playback timeline, undo, keyboard layout, stores (zustand), zod without eval, TanStack Query's client, the security headers, the animations |
 | `src/services` | the REST client and session, accounts through Better Auth's client (`auth.ts`), the class link (`link/`: WebSocket or Ably), the sound output |
 | `src/sw` | the service worker (Serwist): the page opens offline; the API, Better Auth and the board's files are never cached |
 | `server/auth` | Better Auth's server (not part of the page): configuration, the adapter onto piano's accounts, keys, password hashing, and its entry points for the PC and Vercel |
 | `src/state` | the class as the page sees it, toasts, dialog requests |
 | `src/studio` | the piano-roll engine, drawn outside React (hundreds of notes and a playhead every frame); its elements carry Tailwind classes too, grid lines included (`roll-view.ts`) |
 
-Logic lives in plain TypeScript classes that keep their state in small stores; components read them with
-`useStore()` / `useSelect()`. Details in [`web/README.md`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web/README.md).
+Logic lives in plain TypeScript classes that keep their state in small stores (zustand underneath); components
+read them with `useStore()` / `useSelect()`. What a dialog asks the server for (melody lists, the server's config,
+the classroom PC's status) goes through **TanStack Query**; the login dialog is a **react-hook-form** form checked
+by a **zod** schema, and zod also checks every answer from the server and what `localStorage` gives back. A few
+subtle **motion** animations (toasts, form errors), none with reduced motion. Details in [`web/README.md`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web/README.md).
 
 ## Themes, offline and loading
 

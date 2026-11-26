@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://piano-web-virid.vercel.app"><img src="https://img.shields.io/badge/open-the_website-17784e?logo=vercel" alt="Open the website"></a>
+  <a href="https://esp32-piano.vercel.app"><img src="https://img.shields.io/badge/open-the_website-17784e?logo=vercel" alt="Open the website"></a>
   <a href="https://github.com/Pablo-Caballero-Maria/piano/actions/workflows/ci.yml"><img src="https://github.com/Pablo-Caballero-Maria/piano/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Pablo-Caballero-Maria/piano/releases"><img src="https://img.shields.io/github/v/release/Pablo-Caballero-Maria/piano" alt="Release"></a>
   <a href="https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/memoria/memoria.pdf"><img src="https://img.shields.io/badge/report-PDF_(Spanish)-blue" alt="Project report"></a>
@@ -26,7 +26,7 @@ reference for installing and running it; these pages explain **how it works and 
 
 | | |
 | --- | --- |
-| Automated tests | **260**: 121 pytest (18 of them also run on the board), 132 Vitest, 7 Playwright |
+| Automated tests | **281**: 124 pytest (18 of them also run on the board), 148 Vitest, 9 Playwright |
 | Internet needed for a lesson in the classroom | **none** |
 | Encryption at rest | **AES-256-GCM**, keys derived with HKDF-SHA256 |
 | Board | ESP32-WROOM, **MicroPython 1.29**, passive buzzer on GPIO 33 |
@@ -43,4 +43,4 @@ timeline
     21 Nov 2026 : v1.0.0 : CI, coverage, CodeQL, wiki
 ```
 
-Write-up on my [portfolio](https://pablo-portfolio-woad.vercel.app/projects/piano).
+Write-up on my [portfolio](https://pablo-caballero.vercel.app/projects/piano).
