@@ -19,7 +19,7 @@ flowchart LR
 | PC / Vercel ⇄ cloud | TLS to Atlas, Ably, GitHub and DuckDNS |
 | Stored records | **AES-256-GCM**, with the record's key as associated data, so a record copied under another key won't open; the board and Atlas only see ciphertext |
 | Usernames | stored as keyed hashes: stored keys reveal no names |
-| Passwords | never leave the browser: it sends a **PBKDF2-SHA256** key, which Better Auth hashes again with a salt (`sha256(salt + key)`, the same scheme as before it) |
+| Passwords | never leave the browser: it sends a **PBKDF2-SHA256** key (derived in a background Web Worker), which Better Auth hashes again with a salt (`sha256(salt + key)`, the same scheme as before it) |
 | Sessions | **Better Auth's**: 30 days, renewed daily, stored sealed by the server that made them (the board for a PC, Atlas for Vercel) under a hash of the token; the page sends Better Auth's signed token and the Python API checks its signature with the same secret before looking it up |
 | Accounts API | internal (`/internal/accounts`, `/api/internal/accounts`): every call needs the internal token derived from the system key |
 | Sign-in attempts | Better Auth's per-address rate limit; the PC passes on the phone's real address (the last one nginx added), so a client can't claim another |

@@ -26,7 +26,7 @@ reference for installing and running it; these pages explain **how it works and 
 
 | | |
 | --- | --- |
-| Automated tests | **281**: 124 pytest (18 of them also run on the board), 148 Vitest, 9 Playwright |
+| Automated tests | **288**: 124 pytest (18 of them also run on the board), 155 Vitest, 9 Playwright |
 | Internet needed for a lesson in the classroom | **none** |
 | Encryption at rest | **AES-256-GCM**, keys derived with HKDF-SHA256 |
 | Board | ESP32-WROOM, **MicroPython 1.29**, passive buzzer on GPIO 33 |

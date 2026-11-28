@@ -30,7 +30,8 @@ flowchart LR
 | `src/components` | React: the app shell, piano, keyboard, Studio toolbar and view, class panel, dialogs |
 | `src/lib` | plain logic, no DOM: notes and the resultant frequency, melody text format, playback timeline, undo, keyboard layout, stores (zustand), zod without eval, TanStack Query's client, the security headers, the animations |
 | `src/services` | the REST client and session, accounts through Better Auth's client (`auth.ts`), the class link (`link/`: WebSocket or Ably), the sound output |
-| `src/sw` | the service worker (Serwist): the page opens offline; the API, Better Auth and the board's files are never cached |
+| `src/sw` | the service worker (Serwist): the page opens offline; the API, Better Auth and the board's files are never cached; worker scripts keep the URL they were asked for (Turbopack's `#params`) |
+| `src/worker` | the background Web Worker, called through Comlink: the password's PBKDF2 key (100 000 rounds) and the Studio's playback timeline, off the page's main thread; without workers (the tests) the same functions run on the page |
 | `server/auth` | Better Auth's server (not part of the page): configuration, the adapter onto piano's accounts, keys, password hashing, and its entry points for the PC and Vercel |
 | `src/state` | the class as the page sees it, toasts, dialog requests |
 | `src/studio` | the piano-roll engine, drawn outside React (hundreds of notes and a playhead every frame); its elements carry Tailwind classes too, grid lines included (`roll-view.ts`) |
