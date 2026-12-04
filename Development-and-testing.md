@@ -18,7 +18,7 @@ cd web && npm ci && npm run dev       # the website with hot reload on :3000
 
 ```sh
 uv run pytest --cov                                   # Python, with coverage
-uv run ty check                                       # Python types (ty; without esp32/ and tests/board/, not in CI yet)
+uv run ty check                                       # Python types (ty 1.1; without the MicroPython code)
 PIANO_TEST_MONGODB_URI=mongodb://localhost:27017 uv run pytest tests/core/test_mongo.py
 cd web
 npm run check                                         # TypeScript, ESLint, Prettier, Vitest
@@ -30,7 +30,7 @@ npm run build && npm run test:e2e                     # static site, then Playwr
 
 ```mermaid
 flowchart LR
-    P(["push / PR"]) --> PY["Python<br/>Ruff · pytest + coverage<br/>MongoDB 8 service"]
+    P(["push / PR"]) --> PY["Python<br/>Ruff · ty · pytest + coverage<br/>MongoDB 8 service"]
     P --> W["Website<br/>tsc · ESLint · Prettier<br/>Vitest + coverage · build"]
     W -- "web/out artifact" --> E["Playwright<br/>fog demo + Chrome"]
     P --> C["CodeQL<br/>Python · TS · Actions"]
@@ -61,4 +61,8 @@ flowchart LR
 - FastAPI modules with dependencies defined inside functions must not use `from __future__ import annotations`
   (FastAPI then can't resolve them: 422 errors).
 - `tests/board/` must stay MicroPython-compatible: no f-string or typing modernisations (Ruff's `UP`, `SIM`,
-  `B` and `RUF` rules are off there).
+  `B`, `RUF` and `ANN` rules are off there).
+- Types: ty 1.1 (in CI) with the profile shared by every project with Python: the default rules plus
+  `missing-type-argument`, `possibly-missing-attribute`, `possibly-missing-import`, `possibly-unresolved-reference`
+  and `disjoint-cast`, warnings as errors. Ruff's `ANN` asks for every signature to be annotated, tests included;
+  the MicroPython code (`esp32/`, `tests/board/`, `buzzer.py`) is left out of both.
