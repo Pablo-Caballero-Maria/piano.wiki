@@ -13,7 +13,7 @@ introducción, la puesta en marcha y el resumen.
 **Autores:** Pablo Caballero María y Cristian Camilo Narváez Useche. Proyecto de la asignatura **Internet de las Cosas** del
 **Máster en Inteligencia Computacional e Internet de las Cosas** de la **Universidad de Córdoba**.
 
-![Demo de una clase: el PC del profesor, el móvil de una alumna y lo que toca el buzzer](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/demo/demo.webp)
+![Demo de una clase: el PC del profesor, el móvil de un alumno y lo que toca el buzzer](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/demo/demo.webp)
 
 ## Páginas
 
