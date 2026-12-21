@@ -1,46 +1,57 @@
 <p align="center">
-  <a href="https://esp32-piano.vercel.app"><img src="https://img.shields.io/badge/open-the_website-17784e?logo=vercel" alt="Open the website"></a>
+  <a href="https://esp32-piano.vercel.app"><img src="https://img.shields.io/badge/abrir-la_web-17784e?logo=vercel" alt="Abrir la web"></a>
   <a href="https://github.com/Pablo-Caballero-Maria/piano/actions/workflows/ci.yml"><img src="https://github.com/Pablo-Caballero-Maria/piano/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Pablo-Caballero-Maria/piano/releases"><img src="https://img.shields.io/github/v/release/Pablo-Caballero-Maria/piano" alt="Release"></a>
-  <a href="https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/memoria/memoria.pdf"><img src="https://img.shields.io/badge/report-PDF_(Spanish)-blue" alt="Project report"></a>
+  <a href="https://github.com/Pablo-Caballero-Maria/piano/releases"><img src="https://img.shields.io/github/v/release/Pablo-Caballero-Maria/piano?label=versi%C3%B3n" alt="Versión"></a>
+  <a href="https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/demo/demo.mp4"><img src="https://img.shields.io/badge/v%C3%ADdeo-demo-e5533d" alt="Vídeo de la demo"></a>
+  <a href="https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/memoria/memoria.pdf"><img src="https://img.shields.io/badge/memoria-PDF-blue" alt="Memoria del proyecto"></a>
 </p>
 
-Welcome to the **ESP32 Piano** wiki. 🎹 The [README](https://github.com/Pablo-Caballero-Maria/piano#readme) is the
-reference for installing and running it; these pages explain **how it works and why it's built this way**.
+Bienvenido a la wiki de **Piano ESP32**. 🎹 Es la **documentación técnica** del proyecto: cómo funciona, por qué está
+hecho así y cómo se instala. El [README](https://github.com/Pablo-Caballero-Maria/piano#readme) es la portada, con la
+introducción, la puesta en marcha y el resumen.
 
-![The Studio](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/img/studio.webp)
+**Autores:** Pablo Caballero María y Cristian Camilo Narváez Useche.
 
-## Pages
+![Demo de una clase: el PC de la profesora, el móvil de una alumna y lo que toca el buzzer](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/demo/demo.webp)
 
-| | Page | What's there |
+## Páginas
+
+| | Página | Qué contiene |
 | :---: | --- | --- |
-| 🏗️ | [Architecture](Architecture) | the three zones, the fog node, the life of a note and of a lesson |
-| 🏫 | [Setting up a classroom](Setting-up-a-classroom) | `install.sh`, DuckDNS and the certificate, another teacher, running without internet |
-| 🎛️ | [The board](The-board) | wiring, firmware, MQTT, the encrypted store, over-the-air updates and rollback |
-| 🔐 | [Security and sync](Security-and-sync) | keys, encryption, Better Auth's accounts and sessions, MQTT ACLs, board ⇄ Atlas sync |
-| 🌐 | [The website](The-website) | piano, Studio, class panel, offline and online links |
-| 🧪 | [Development and testing](Development-and-testing) | local set-up, the test suites, coverage, CI and releases |
-| ❓ | [FAQ](FAQ) | common questions |
+| 🏗️ | [Arquitectura](Arquitectura) | las tres zonas, por qué un nodo fog, quién hace qué, la vida de una nota y de una lección |
+| 🧩 | [Módulos](Módulos) | cada módulo del núcleo, del PC, del firmware, de Vercel, de la web, de las herramientas y del despliegue |
+| 🔌 | [API REST](API-REST) | las rutas del PC y de Vercel, la autenticación, la API interna de cuentas y los errores |
+| 📡 | [Protocolos](Protocolos) | el WebSocket de la clase, los temas MQTT, el protocolo binario del almacén, Ably y las actualizaciones |
+| 🗃️ | [Modelo de datos](Modelo-de-datos) | usuarios, melodías y sesiones; claves de la placa; colecciones de Atlas; formato de las notas |
+| 🎛️ | [La placa](La-placa) | hardware, conexiones, firmware, pitidos, actualizaciones OTA y memoria |
+| 🔐 | [Seguridad y sincronización](Seguridad-y-sincronización) | claves, cifrado, cuentas y sesiones de Better Auth, ACL de MQTT, cabeceras, sincronización placa ⇄ Atlas |
+| 🌐 | [La web](La-web) | piano, Studio, panel de la clase, organización del código, sin conexión y por internet |
+| 🏫 | [Instalar un aula](Instalar-un-aula) | `install.sh`, `.env`, DuckDNS y el certificado, otro profesor, funcionamiento sin internet |
+| 🧪 | [Desarrollo y pruebas](Desarrollo-y-pruebas) | entorno local, los tests, la cobertura, la integración continua y las versiones |
+| 🎬 | [Demostración](Demostración) | el vídeo y las capturas, escena a escena, y lo comprobado con el hardware real |
+| 📜 | [Historia del proyecto](Historia-del-proyecto) | cómo evolucionó, los problemas encontrados y lo que falta por verificar |
+| ❓ | [Preguntas frecuentes](Preguntas-frecuentes) | dudas habituales y solución de problemas |
 
-## At a glance
+## De un vistazo
 
 | | |
 | --- | --- |
-| Automated tests | **288**: 124 pytest (18 of them also run on the board), 155 Vitest, 9 Playwright |
-| Internet needed for a lesson in the classroom | **none** |
-| Encryption at rest | **AES-256-GCM**, keys derived with HKDF-SHA256 |
-| Board | ESP32-WROOM, **MicroPython 1.29**, passive buzzer on GPIO 33 |
-| Updates | the teacher's PC tests every new commit before switching to it, then updates the board over WiFi |
-| Verified on real hardware | 18 November 2026: two phones, the board and a phone's hotspot as the classroom router |
+| Tests automáticos | **288**: 124 de pytest (18 de ellos también se ejecutan en la placa), 155 de Vitest y 9 de Playwright |
+| Internet necesario para una clase en el aula | **ninguno** |
+| Cifrado en reposo | **AES-256-GCM**, con claves derivadas con HKDF-SHA256 |
+| Placa | ESP32-WROOM, **MicroPython 1.29**, buzzer pasivo en el GPIO 33 |
+| Actualizaciones | el PC de la profesora prueba cada commit nuevo antes de cambiar a él y luego actualiza la placa por WiFi |
+| Comprobado con el hardware real | 18 de noviembre de 2026: dos móviles, la placa y la zona WiFi de un móvil como router del aula |
 
 ```mermaid
 timeline
-    title How the project evolved
-    30 Oct 2026 : Bluetooth piano : the page writes notes to a BLE characteristic
-    4 Nov 2026 : Studio and accounts : piano roll, melodies stored on the board
-    17 Nov 2026 : Fog architecture : teacher's PC, MQTT over TLS, Atlas sync, Ably
-    18 Nov 2026 : Next.js website : first real install and a class with real hardware
-    21 Nov 2026 : v1.0.0 : CI, coverage, CodeQL, wiki
+    title Cómo evolucionó el proyecto
+    28 oct 2026 : Primer buzzer : escalas y canciones en la placa, sin red
+    30 oct 2026 : Piano por Bluetooth : la web escribe las notas en una característica BLE
+    4 nov 2026 : Studio y cuentas : piano roll, melodías guardadas en la placa
+    17 nov 2026 : Arquitectura fog : PC de la profesora, MQTT con TLS, sincronización con Atlas, Ably
+    18 nov 2026 : Web en Next.js : primera instalación real y una clase con el hardware real
+    21 nov 2026 : v1.0.0 : integración continua, cobertura, CodeQL y wiki
+    22 nov 2026 : v1.2.0 : cuentas con Better Auth, tema claro, página sin conexión
+    26 nov 2026 : v1.3.0 : cabeceras de seguridad, zod, Vercel Firewall
 ```
-
-Write-up on my [portfolio](https://pablo-caballero.vercel.app/projects/piano).

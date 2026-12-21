@@ -1,19 +1,30 @@
-### 🎹 ESP32 Piano
+### 🎹 Piano ESP32
 
-**[Home](Home)**
+**[Inicio](Home)**
 
-**How it works**
-- [Architecture](Architecture)
-- [The board](The-board)
-- [Security and sync](Security-and-sync)
-- [The website](The-website)
+**Cómo funciona**
+- [Arquitectura](Arquitectura)
+- [Módulos](Módulos)
+- [La placa](La-placa)
+- [La web](La-web)
+- [Seguridad y sincronización](Seguridad-y-sincronización)
 
-**Running it**
-- [Setting up a classroom](Setting-up-a-classroom)
-- [Development and testing](Development-and-testing)
-- [FAQ](FAQ)
+**Referencia técnica**
+- [API REST](API-REST)
+- [Protocolos](Protocolos)
+- [Modelo de datos](Modelo-de-datos)
 
-**Links**
-- [Website ↗](https://esp32-piano.vercel.app)
-- [Report (PDF, Spanish) ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/memoria/memoria.pdf)
-- [Changelog ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/CHANGELOG.md)
+**Ponerlo en marcha**
+- [Instalar un aula](Instalar-un-aula)
+- [Desarrollo y pruebas](Desarrollo-y-pruebas)
+- [Preguntas frecuentes](Preguntas-frecuentes)
+
+**El proyecto**
+- [Demostración](Demostración)
+- [Historia del proyecto](Historia-del-proyecto)
+
+**Enlaces**
+- [La web ↗](https://esp32-piano.vercel.app)
+- [Vídeo de la demo ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/demo/demo.mp4)
+- [Memoria (PDF) ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/docs/memoria/memoria.pdf)
+- [Historial de cambios ↗](https://github.com/Pablo-Caballero-Maria/piano/blob/main/CHANGELOG.md)
