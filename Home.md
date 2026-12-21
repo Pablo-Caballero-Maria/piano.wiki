@@ -10,7 +10,8 @@ Bienvenido a la wiki de **Piano ESP32**. 🎹 Es la **documentación técnica** 
 hecho así y cómo se instala. El [README](https://github.com/Pablo-Caballero-Maria/piano#readme) es la portada, con la
 introducción, la puesta en marcha y el resumen.
 
-**Autores:** Pablo Caballero María y Cristian Camilo Narváez Useche.
+**Autores:** Pablo Caballero María y Cristian Camilo Narváez Useche. Proyecto de la asignatura **Internet de las Cosas** del
+**Máster en Inteligencia Computacional e Internet de las Cosas** de la **Universidad de Córdoba**.
 
 ![Demo de una clase: el PC de la profesora, el móvil de una alumna y lo que toca el buzzer](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/demo/demo.webp)
 
