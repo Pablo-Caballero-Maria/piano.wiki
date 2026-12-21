@@ -84,7 +84,7 @@ Los conflictos entre ediciones se resuelven por fecha (gana la más reciente) y 
 
 ```mermaid
 flowchart LR
-    B[("Placa<br/>la clase + melodías públicas")] <-- "gana la más reciente<br/>lápidas" --> PC["PC de la profesora<br/>sync_service"]
+    B[("Placa<br/>la clase + melodías públicas")] <-- "gana la más reciente<br/>lápidas" --> PC["PC del profesor<br/>sync_service"]
     PC <-- "TLS" --> A[("MongoDB Atlas<br/>todo")]
     A <-- "la misma API" --> V["Vercel"]
 ```

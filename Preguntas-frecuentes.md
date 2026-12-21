@@ -1,7 +1,7 @@
 <details>
 <summary><b>¿Una clase necesita internet?</b></summary>
 
-No. En el aula, los móviles hablan con el PC de la profesora y el PC con la placa, todos en el router del aula.
+No. En el aula, los móviles hablan con el PC del profesor y el PC con la placa, todos en el router del aula.
 Internet solo hace falta para las actualizaciones, para sincronizar con Atlas y para los alumnos que siguen la clase
 desde casa.
 
@@ -93,7 +93,7 @@ y se usan un clúster de Atlas, una aplicación de Ably y un proyecto de Vercel 
 <summary><b>Tras la actualización a la 1.2.0 todos tuvieron que volver a entrar. ¿Por qué?</b></summary>
 
 Las cuentas pasaron a Better Auth. Los nombres, las contraseñas y las melodías son los mismos, pero las sesiones
-antiguas no podían convertirse en sesiones de Better Auth: cada móvil entra una vez más. Para el PC de la profesora no
+antiguas no podían convertirse en sesiones de Better Auth: cada móvil entra una vez más. Para el PC del profesor no
 cambia nada más (no hay ninguna variable nueva).
 
 </details>
@@ -102,7 +102,7 @@ cambia nada más (no hay ninguna variable nueva).
 <summary><b>¿La página funciona sin conexión?</b></summary>
 
 Una vez que un móvil la ha abierto, sí: se abre y toca el piano y el Studio con el sonido del propio móvil. La clase,
-el buzzer, las cuentas y las melodías necesitan el PC de la profesora (o, en casa, internet).
+el buzzer, las cuentas y las melodías necesitan el PC del profesor (o, en casa, internet).
 
 </details>
 

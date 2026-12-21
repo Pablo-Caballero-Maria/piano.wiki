@@ -56,7 +56,7 @@ erDiagram
 
 ### Usuario (`User`)
 
-Una profesora o un alumno.
+Un profesor o un alumno.
 
 | Campo | Qué es |
 | --- | --- |

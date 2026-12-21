@@ -1,4 +1,4 @@
-El PC de la profesora y Vercel exponen **la misma API REST**, definida una sola vez en
+El PC del profesor y Vercel exponen **la misma API REST**, definida una sola vez en
 [`pianocore/api.py`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/pianocore/api.py). En el PC, los datos
 están en la placa; en Vercel, en MongoDB Atlas. Cada servidor añade sus propias rutas: el PC para la clase y la placa,
 Vercel para Ably.
@@ -47,7 +47,7 @@ Cualquier otro `scope` da 400.
 ```json
 {"melodies": [
   {"id": "3f2a…", "name": "Himno de la alegría", "bpm": 120, "noteCount": 15, "length": 15,
-   "public": true, "owner": "profesora", "editedBy": "profesora",
+   "public": true, "owner": "profesor", "editedBy": "profesor",
    "createdAt": 1766323200000, "updatedAt": 1766323260000}
 ]}
 ```
@@ -102,7 +102,7 @@ Borra una melodía (solo su dueño; si no, 403): responde `{}` y deja una lápid
 | --- | --- | --- |
 | `GET /api/config` | cualquiera | `{"mode": "online", "realtime": "ably"}` (`null` si falta `ABLY_API_KEY`) |
 | `POST /api/ably/token` | con sesión | una petición de token de Ably firmada (`keyName`, `clientId` = el usuario, `capability`, `timestamp`, `nonce`, `ttl` de 1 h y `mac`) que el navegador cambia por un token. Ver [Protocolos](Protocolos#ably-clases-por-internet) |
-| `GET /api/live` | con sesión | `{"teachers": ["profesora", …]}`: las lecciones en directo ahora mismo, por internet o desde un aula |
+| `GET /api/live` | con sesión | `{"teachers": ["profesor", …]}`: las lecciones en directo ahora mismo, por internet o desde un aula |
 
 ## API interna de cuentas
 

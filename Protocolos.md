@@ -17,7 +17,7 @@ Cada móvil del aula mantiene abierto un WebSocket seguro con el PC (`wss://<aul
 | Tipo | Quién | Campos | Qué hace |
 | --- | --- | --- | --- |
 | `activity` | cualquiera | `{mode, notes, detail}` | qué está haciendo: modo (`piano` / `studio`), notas que suenan (MIDI) y un detalle (por ejemplo, la melodía que edita); los profesores lo ven en su panel |
-| `note` | cualquiera | `{freq, midi}` | lo que está tocando: la frecuencia en Hz y las notas MIDI (hasta 16). Llega al buzzer solo si quien la envía lo tiene; las de una profesora en directo van además a todos los alumnos |
+| `note` | cualquiera | `{freq, midi}` | lo que está tocando: la frecuencia en Hz y las notas MIDI (hasta 16). Llega al buzzer solo si quien la envía lo tiene; las de un profesor en directo van además a todos los alumnos |
 | `live` | profesor | `{on, mode}` | empezar (`on: true`) o terminar la lección, en modo `piano` o `studio` |
 | `studio` | profesor | `{melody, playhead, playing}` | el *piano roll* de la lección: la melodía (`{name, bpm, notes}`), la posición del cursor y si está sonando |
 | `queue.join` / `queue.leave` | cualquiera | — | pedir el buzzer / dejarlo o salir de la cola |
@@ -33,14 +33,14 @@ Cada móvil del aula mantiene abierto un WebSocket seguro con el PC (`wss://<aul
 | --- | --- | --- |
 | `welcome` | al entrar | `{you, lesson, buzzer, board, studio}`, y `people` si es profesor: todo el estado de la clase |
 | `people` | profesores | `{people: [{id, name, role, mode, notes, detail, since, remote}]}`: quién está y qué hace; `remote: true` para los que siguen la lección desde casa por Ably |
-| `lesson` | todos | `{live, mode}`: la profesora que está dando la lección (o `null`) y en qué modo |
-| `teacher.note` | alumnos | `{freq, midi}`: lo que toca la profesora en directo |
-| `teacher.studio` | alumnos | `{melody, playhead, playing}`: el *piano roll* de la profesora |
-| `buzzer` | todos | `{holder, live, granted, queue}`: quién toca el buzzer, la profesora en directo, el alumno al que se lo ha dado y la cola en orden |
+| `lesson` | todos | `{live, mode}`: el profesor que está dando la lección (o `null`) y en qué modo |
+| `teacher.note` | alumnos | `{freq, midi}`: lo que toca el profesor en directo |
+| `teacher.studio` | alumnos | `{melody, playhead, playing}`: el *piano roll* del profesor |
+| `buzzer` | todos | `{holder, live, granted, queue}`: quién toca el buzzer, el profesor en directo, el alumno al que se lo ha dado y la cola en orden |
 | `board` | todos | `{online, version, free}`: si la placa está conectada |
 | `error` | quien lo provocó | `{message}`: por ejemplo, un alumno que intenta una orden de profesor |
 
-Las reglas del buzzer están en `fog/buzzer_queue.py`: mientras una profesora está en directo, el buzzer toca lo
+Las reglas del buzzer están en `fog/buzzer_queue.py`: mientras un profesor está en directo, el buzzer toca lo
 suyo salvo que se lo dé a un alumno; sin lección, toca el primero de la cola. Cuando cambia quien lo tiene, el PC
 manda primero un silencio, para que no quede sonando la última nota del anterior.
 
@@ -103,14 +103,14 @@ Las lecciones por internet usan [Ably](https://ably.com), un servicio de mensaje
 (`pianocore/ably.py`).
 
 - **Una lección es un canal**: `class:<profesor>` (el nombre de usuario en minúsculas).
-- La profesora publica los mensajes `lesson` (`{live, mode}`), `note` (`{freq, midi}`) y `studio`
+- El profesor publica los mensajes `lesson` (`{live, mode}`), `note` (`{freq, midi}`) y `studio`
   (`{melody, playhead, playing}`).
 - Los alumnos se suscriben y entran en la **presencia** del canal con lo que están haciendo (`{mode, notes,
-  detail}`), que la profesora ve en su panel.
+  detail}`), que el profesor ve en su panel.
 - Una lección dada desde casa en la web de Vercel y una del aula retransmitida por su PC (`fog/ably_bridge.py`) usan
   el mismo canal, así que para el alumno son iguales. El puente del aula guarda solo el último mensaje de cada tipo
   mientras espera para enviarlo (una ráfaga de notas se queda en la última) y consulta la presencia cada 5 s para
-  que la profesora del aula vea a los que la siguen desde casa.
+  que el profesor del aula vea a los que la siguen desde casa.
 
 El navegador **nunca ve la clave de Ably**. Vercel firma una *token request* (`POST /api/ably/token`) para el usuario
 que ha iniciado sesión, con su nombre como `clientId` y estos permisos:
@@ -120,7 +120,7 @@ que ha iniciado sesión, con su nombre como `clientId` y estos permisos:
 | alumno | `subscribe`, `presence` | — |
 | profesor | `subscribe`, `presence` | `publish`, `subscribe`, `presence` |
 
-El PC publica con la clave del servidor por la API REST de Ably, identificándose como la profesora de la lección
+El PC publica con la clave del servidor por la API REST de Ably, identificándose como el profesor de la lección
 (cabecera `X-Ably-ClientId`), porque la aplicación de Ably exige clientes identificados. El navegador usa el SDK v3
 de Ably, el único que acepta el plan de precios por usuario activo.
 
@@ -128,7 +128,7 @@ de Ably, el único que acepta el plan de precios por usuario activo.
 
 ![Actualización automática del PC y de la placa (memoria)](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/memoria/5-actualizaciones.png)
 
-**El PC** (`fog/updater.py`), cada hora si tiene internet (y cuando lo pide una profesora con `POST /api/update`):
+**El PC** (`fog/updater.py`), cada hora si tiene internet (y cuando lo pide un profesor con `POST /api/update`):
 
 1. `git fetch`; si `origin/main` ha avanzado (y la copia local no tiene cambios),
 2. saca el commit nuevo en un *worktree* de git aparte y ejecuta allí todos los tests: pytest y, para la web,
@@ -141,7 +141,7 @@ de Ably, el único que acepta el plan de precios por usuario activo.
 
 ```mermaid
 sequenceDiagram
-    participant PC as PC de la profesora
+    participant PC as PC del profesor
     participant B as Placa
     PC->>B: piano/<id>/ota {"sha", "url"}
     B->>B: guarda la petición y reinicia en modo actualización (solo corre ota.py: memoria para el TLS)

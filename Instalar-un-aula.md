@@ -4,7 +4,7 @@
 
 ## Qué hace falta
 
-- [ ] Un PC con Linux y systemd (Arch, Debian/Ubuntu o Fedora) para la profesora
+- [ ] Un PC con Linux y systemd (Arch, Debian/Ubuntu o Fedora) para el profesor
 - [ ] Un router WiFi de **2,4 GHz** en el aula, a ser posible con internet, que solo pida contraseña (WPA2)
 - [ ] Una ESP32 con **MicroPython 1.29** y un buzzer pasivo en el GPIO 33 (ver [La placa](La-placa))
 - [ ] Un nombre y un token de **DuckDNS** para esta aula (cada aula el suyo): en duckdns.org, se entra, se añade un nombre y se copia el token

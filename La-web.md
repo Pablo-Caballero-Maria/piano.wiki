@@ -1,6 +1,6 @@
 Un proyecto **Next.js + TypeScript** en [`web/`](https://github.com/Pablo-Caballero-Maria/piano/blob/main/web), con
 **Tailwind CSS v4** y los iconos de **lucide-react**, compilado como **exportación estática** (`web/out`). Así los
-mismos ficheros los sirve Vercel por internet y el PC de la profesora en el aula, sin necesidad de internet. La
+mismos ficheros los sirve Vercel por internet y el PC del profesor en el aula, sin necesidad de internet. La
 interfaz está en inglés.
 
 ![El Studio](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/img/studio.webp)
@@ -10,7 +10,7 @@ interfaz está en inglés.
 ```mermaid
 flowchart LR
     P["La página carga"] --> C{"GET /api/config"}
-    C -- "PC de la profesora" --> WS["la clase por el WebSocket del PC"]
+    C -- "PC del profesor" --> WS["la clase por el WebSocket del PC"]
     C -- "Vercel" --> AB["la clase por Ably"]
 ```
 
@@ -20,7 +20,7 @@ flowchart LR
 | --- | --- |
 | **Piano** | teclado en pantalla con *glissando* al deslizar el dedo y teclas del ordenador <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>O</kbd> <kbd>L</kbd> <kbd>P</kbd>, con la octava en <kbd>Z</kbd> / <kbd>X</kbd>. Suena la última tecla pulsada |
 | **Studio** | dibujar y borrar notas con ajuste a la rejilla, tempo, zoom, deshacer y rehacer, bucle, metrónomo y grabación desde el teclado. Donde se solapan notas, el buzzer toca su frecuencia resultante |
-| **Clase** | la profesora empieza y termina la lección, ve qué hace cada alumno y administra la cola del buzzer |
+| **Clase** | el profesor empieza y termina la lección, ve qué hace cada alumno y administra la cola del buzzer |
 | **Melodías** | pestañas *Mine* y *Public*; melodías privadas (candado) o públicas (globo) que cualquiera puede ver y editar, aunque solo el dueño las borra o las hace privadas |
 
 ## Cómo está organizado el código
@@ -57,7 +57,7 @@ movimiento reducido. Más detalles en [`web/README.md`](https://github.com/Pablo
 ## Telemetría
 
 La copia que compila Vercel incluye Vercel Web Analytics (visitas, sin cookies) y Speed Insights (las Core Web Vitals
-de visitas reales). El PC de la profesora compila la web sin ellas (dependen de `VERCEL=1` al compilar), así que en el
+de visitas reales). El PC del profesor compila la web sin ellas (dependen de `VERCEL=1` al compilar), así que en el
 aula la página no habla con nadie más que con el PC; lo comprueba el test de extremo a extremo `privacy.spec.ts`.
 
 ## Rendimiento

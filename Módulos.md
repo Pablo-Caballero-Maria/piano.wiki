@@ -26,7 +26,7 @@ internet. Python 3.12, sin estado global: cada servidor crea su `Service` con su
 | `ably.py` | Ably por su API REST: el nombre de los canales (`class:<profesor>`), las peticiones de token firmadas con permisos según el papel, publicar, la presencia y la lista de lecciones en directo. |
 | `errors.py` | `ServiceError`: un error con su código HTTP y un mensaje para el usuario. |
 
-## `fog/`: la aplicación del PC de la profesora
+## `fog/`: la aplicación del PC del profesor
 
 Una aplicación FastAPI (`uv run python -m fog`) que corre como el servicio `piano-fog` de systemd detrás de nginx.
 `create_app()` une las piezas y arranca las tareas de fondo (MQTT, internet, sincronización, actualizaciones,
@@ -37,8 +37,8 @@ DuckDNS y Ably).
 | `__main__.py` | La línea de órdenes: `serve` (el servidor, por defecto), `demo` (con una placa simulada; `--cloud`, `--port N`, `--fresh`), `keygen` (una clave del sistema nueva) y `check` (comprueba `.env` y lo que se alcanza: broker, Atlas, Ably, DuckDNS). |
 | `app.py` | Las rutas: la API REST compartida (con los datos en la placa), `/api/config`, `/api/status` y `/api/update` (solo profesores), el WebSocket `/ws`, el reenvío a Better Auth, la API interna de cuentas, los ficheros de la placa (`/board/<sha>/…`) y la web. |
 | `settings.py` | La configuración, desde las variables de entorno o el fichero `.env` (ver [Instalar un aula](Instalar-un-aula#env)). |
-| `classroom.py` | La clase en directo: quién está y qué hace cada uno, la lección (piano o Studio), las notas y el Studio de la profesora, la cola del buzzer y los avisos a cada móvil. Ver [Protocolos](Protocolos#websocket-de-la-clase). |
-| `buzzer_queue.py` | Quién toca el buzzer, sin E/S: la profesora en directo (o el alumno al que se lo da) o, sin lección, una cola por orden de llegada que administran los profesores. |
+| `classroom.py` | La clase en directo: quién está y qué hace cada uno, la lección (piano o Studio), las notas y el Studio del profesor, la cola del buzzer y los avisos a cada móvil. Ver [Protocolos](Protocolos#websocket-de-la-clase). |
+| `buzzer_queue.py` | Quién toca el buzzer, sin E/S: el profesor en directo (o el alumno al que se lo da) o, sin lección, una cola por orden de llegada que administran los profesores. |
 | `board.py` | `BoardLink`: el enlace MQTT con la placa (aiomqtt). Notas, peticiones binarias al almacén (con reintentos y una petición a la vez), estado, log y avisos de actualización. Si la placa no responde, `BoardOffline` (503). |
 | `simboard.py` | Una placa simulada dentro del proceso: el código real del almacén de la placa (`esp32/kv.py`) ejecutado en CPython, conectado directamente a `BoardLink`, sin broker. La usan los tests y `fog demo`. |
 | `auth_server.py` | Better Auth en el PC: arranca su servidor (`web/out/_server/auth.mjs`) con el Node.js de uv en un puerto libre de 127.0.0.1, lo reinicia si se para y le reenvía `/api/auth/*` con la dirección real de cada móvil. |

@@ -11,9 +11,9 @@ En el rediseño del 17 de noviembre de 2026 se tomaron estas decisiones:
   obtenido por reto DNS; el registro apunta a la IP del PC en la red del aula.
 - **nginx y Mosquitto** en el PC, configurados por un script con sudo.
 - **La clase es quien está conectado al PC** en ese momento: no hay grupos guardados. Al registrarse se elige
-  **alumno o profesor**, y la profesora ve a los alumnos y lo que hace cada uno en directo.
-- **El buzzer**: en la lección toca la profesora, que puede dárselo a un alumno; sin lección, una **cola por orden de
-  llegada** que administra la profesora.
+  **alumno o profesor**, y el profesor ve a los alumnos y lo que hace cada uno en directo.
+- **El buzzer**: en la lección toca el profesor, que puede dárselo a un alumno; sin lección, una **cola por orden de
+  llegada** que administra el profesor.
 - **Melodías privadas o públicas** (las públicas las ven y editan todos).
 - Cada placa guarda **su clase y las melodías públicas**, y Atlas todo; **gana la edición más reciente** (queda
   registrado quién editó) y los nombres de usuario son únicos en todo el sistema (una cuenta creada sin internet cuyo
@@ -42,16 +42,16 @@ En el rediseño del 17 de noviembre de 2026 se tomaron estas decisiones:
    cifrado, actualizaciones verificadas con tests en la placa y vuelta atrás), la función de Vercel, la interfaz de la
    clase, los scripts de instalación y tests en todos los niveles. Encontrado y corregido al probar: un `mark_good()`
    al que nunca se llamaba (las actualizaciones buenas se habrían deshecho), un desbordamiento de 32 bits en la
-   respuesta de espacio libre del almacén con un disco grande y un aviso de «te toca» que le salía a la profesora en
+   respuesta de espacio libre del almacén con un disco grande y un aviso de «te toca» que le salía al profesor en
    directo.
 6. **17 de noviembre, después**: Vercel desplegado (directorio raíz = raíz del repositorio) y probado de extremo a
    extremo con dos navegadores, por internet y aula ⇄ nube (`fog demo --cloud`). Encontrado y corregido: la
    dependencia del servicio de la API de Vercel se ejecutaba en un hilo sin bucle de eventos (error 500 en todas las
    rutas; ahora es asíncrona y explica los errores de configuración); el plan de precios por usuario activo de Ably
    rechaza el SDK v2 del navegador (ahora v3); las llamadas REST del PC a Ably tienen que ir identificadas; el panel de
-   la clase dibujaba sus listas estando cerrado; la profesora del aula no veía a los alumnos de casa hasta que cambiaba
+   la clase dibujaba sus listas estando cerrado; el profesor del aula no veía a los alumnos de casa hasta que cambiaba
    otra cosa. Las actualizaciones se descargan por HTTPS (el servicio no tiene clave SSH) y DuckDNS se comprueba cada
-   30 s. Se añadieron `install.sh` (un script para el PC de una profesora nueva y su placa) y `tools/configure.py`.
+   30 s. Se añadieron `install.sh` (un script para el PC de un profesor nuevo y su placa) y `tools/configure.py`.
 7. **18 de noviembre**: la web, que era un `index.html` con módulos de JavaScript, pasa a un proyecto **Next.js en
    TypeScript**: componentes de React para la página, clases de TypeScript para la lógica (el enlace con la clase, el
    estado de la clase, el sonido, el motor del Studio) leídas a través de pequeños stores, y una exportación estática

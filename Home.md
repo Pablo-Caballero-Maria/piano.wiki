@@ -13,7 +13,7 @@ introducción, la puesta en marcha y el resumen.
 **Autores:** Pablo Caballero María y Cristian Camilo Narváez Useche. Proyecto de la asignatura **Internet de las Cosas** del
 **Máster en Inteligencia Computacional e Internet de las Cosas** de la **Universidad de Córdoba**.
 
-![Demo de una clase: el PC de la profesora, el móvil de una alumna y lo que toca el buzzer](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/demo/demo.webp)
+![Demo de una clase: el PC del profesor, el móvil de una alumna y lo que toca el buzzer](https://raw.githubusercontent.com/Pablo-Caballero-Maria/piano/main/docs/demo/demo.webp)
 
 ## Páginas
 
@@ -41,7 +41,7 @@ introducción, la puesta en marcha y el resumen.
 | Internet necesario para una clase en el aula | **ninguno** |
 | Cifrado en reposo | **AES-256-GCM**, con claves derivadas con HKDF-SHA256 |
 | Placa | ESP32-WROOM, **MicroPython 1.29**, buzzer pasivo en el GPIO 33 |
-| Actualizaciones | el PC de la profesora prueba cada commit nuevo antes de cambiar a él y luego actualiza la placa por WiFi |
+| Actualizaciones | el PC del profesor prueba cada commit nuevo antes de cambiar a él y luego actualiza la placa por WiFi |
 | Comprobado con el hardware real | 18 de noviembre de 2026: dos móviles, la placa y la zona WiFi de un móvil como router del aula |
 
 ```mermaid
@@ -50,7 +50,7 @@ timeline
     28 oct 2026 : Primer buzzer : escalas y canciones en la placa, sin red
     30 oct 2026 : Piano por Bluetooth : la web escribe las notas en una característica BLE
     4 nov 2026 : Studio y cuentas : piano roll, melodías guardadas en la placa
-    17 nov 2026 : Arquitectura fog : PC de la profesora, MQTT con TLS, sincronización con Atlas, Ably
+    17 nov 2026 : Arquitectura fog : PC del profesor, MQTT con TLS, sincronización con Atlas, Ably
     18 nov 2026 : Web en Next.js : primera instalación real y una clase con el hardware real
     21 nov 2026 : v1.0.0 : integración continua, cobertura, CodeQL y wiki
     22 nov 2026 : v1.2.0 : cuentas con Better Auth, tema claro, página sin conexión

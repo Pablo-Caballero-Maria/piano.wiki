@@ -1,4 +1,4 @@
-El sistema tiene tres zonas. En el **aula**, los móviles, el PC de la profesora y la placa comparten un mismo router
+El sistema tiene tres zonas. En el **aula**, los móviles, el PC del profesor y la placa comparten un mismo router
 WiFi. En **internet** están los servicios que el PC usa cuando tiene conexión y la web pública en Vercel. Desde
 **casa**, los alumnos usan esa web y siguen la lección por Ably.
 
@@ -8,7 +8,7 @@ WiFi. En **internet** están los servicios que el PC usa cuando tiene conexión 
 
 | Parte | Qué ejecuta | Responsabilidades | ¿Guarda datos? |
 | --- | --- | --- | :---: |
-| PC de la profesora (nodo fog) | nginx, la aplicación FastAPI (`fog/`), Better Auth (Node.js, lo arranca la aplicación) y Mosquitto | sirve la web, gestiona las entradas, lleva la clase en directo y la cola del buzzer, gobierna la placa, sincroniza, se actualiza y retransmite a Ably | ❌ |
+| PC del profesor (nodo fog) | nginx, la aplicación FastAPI (`fog/`), Better Auth (Node.js, lo arranca la aplicación) y Mosquitto | sirve la web, gestiona las entradas, lleva la clase en directo y la cola del buzzer, gobierna la placa, sincroniza, se actualiza y retransmite a Ably | ❌ |
 | Placa ESP32 | el firmware MicroPython (`esp32/`) | toca el buzzer y guarda las cuentas, sesiones y melodías de la clase como bytes cifrados que no puede leer | ✅ (cifrados) |
 | Vercel | la web estática + `api/index.py` + `api/auth.ts` (Better Auth) | la misma web, las mismas cuentas y la misma API REST para todos por internet, los tokens de Ably y la lista de lecciones en directo | ❌ |
 | MongoDB Atlas | — | todos los registros de todas las aulas, cifrados | ✅ (cifrados) |
@@ -23,7 +23,7 @@ WiFi. En **internet** están los servicios que el PC usa cuando tiene conexión 
 > después, la propia placa llegó a servir la web por su WiFi. Al añadir TLS y actualizaciones se quedaba sin
 > memoria: la memoria de Python de MicroPython empieza en 56 KB, solo crece duplicándose y le quita a la WiFi y al
 > TLS la que necesitan. Llevar la web, la lógica de la clase y la seguridad al PC deja en la placa un firmware
-> pequeño, y el PC de la profesora ya está en el aula.
+> pequeño, y el PC del profesor ya está en el aula.
 
 El nodo fog también hace que **la clase funcione sin internet**: los móviles, el PC y la placa solo necesitan el
 router. Lo que depende de internet (sincronizar con Atlas, actualizar desde GitHub y retransmitir a Ably) se hace
@@ -55,7 +55,7 @@ aplicación a Mosquitto (127.0.0.1:1883). El formato de cada mensaje está en [P
 ```mermaid
 sequenceDiagram
     autonumber
-    participant T as Móvil de la profesora
+    participant T as Móvil del profesor
     participant PC as Aplicación fog
     participant M as Mosquitto
     participant B as ESP32
@@ -63,7 +63,7 @@ sequenceDiagram
     participant A as Ably
     T->>T: Do5 suena primero en el propio móvil
     T->>PC: {"t": "note", "freq": 523, "midi": [72]} (WSS)
-    PC->>PC: ¿quién tiene el buzzer? (lección → la profesora, o la cola)
+    PC->>PC: ¿quién tiene el buzzer? (lección → el profesor, o la cola)
     PC->>M: 0B 02 → piano/piano1/tone
     M->>B: MQTT con TLS
     B->>B: PWM a 523 Hz, ciclo de trabajo del 50 %
@@ -71,10 +71,10 @@ sequenceDiagram
     PC->>A: retransmitida para los alumnos en casa
 ```
 
-1. La profesora pulsa Do5 y la nota suena primero en su propio móvil.
+1. El profesor pulsa Do5 y la nota suena primero en su propio móvil.
 2. El móvil envía `{"t": "note", "freq": 523, "midi": [72]}` por el WebSocket: `freq` es la frecuencia que debe
    sonar y `midi`, las notas que suenan.
-3. La aplicación consulta la cola del buzzer: durante la lección lo tiene la profesora, salvo que se lo haya dado a
+3. La aplicación consulta la cola del buzzer: durante la lección lo tiene el profesor, salvo que se lo haya dado a
    un alumno.
 4. Publica en `piano/piano1/tone` los bytes `0B 02`, que son 523 en *little-endian*.
 5. Mosquitto los entrega a la placa por la conexión TLS.
@@ -96,15 +96,15 @@ late a la diferencia (`web/src/lib/notes.ts`). Do4 + Mi4 + Sol4 suenan a 328 Hz.
 stateDiagram-v2
     [*] --> Libre: la clase = todos los conectados al PC
     Libre --> Cola: un alumno pide el buzzer
-    Cola --> Libre: la profesora pulsa Next / la cola se vacía
-    Libre --> Lección: la profesora empieza la lección (piano o Studio)
-    Lección --> Lección: la profesora da el buzzer a un alumno y lo recupera
-    Lección --> Libre: la profesora termina la lección
+    Cola --> Libre: el profesor pulsa Next / la cola se vacía
+    Libre --> Lección: el profesor empieza la lección (piano o Studio)
+    Lección --> Lección: el profesor da el buzzer a un alumno y lo recupera
+    Lección --> Libre: el profesor termina la lección
 ```
 
-- **Lección de piano**: cada alumno ve las notas de la profesora en su teclado (marcas en ámbar) y en la barra de
+- **Lección de piano**: cada alumno ve las notas del profesor en su teclado (marcas en ámbar) y en la barra de
   la clase.
-- **Lección en el Studio**: los alumnos ven el *piano roll* de la profesora, en solo lectura y al compás de su
+- **Lección en el Studio**: los alumnos ven el *piano roll* del profesor, en solo lectura y al compás de su
   reproducción; al terminar la lección recuperan su propia melodía.
 - **Sin lección**: cualquiera pide el buzzer y espera en una cola por orden de llegada; toca el primero. Los
   profesores administran la cola (mover, quitar, *Next*).
